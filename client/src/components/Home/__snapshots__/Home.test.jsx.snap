@@ -59,19 +59,7 @@ exports[`Home component is displaying 1`] = `
       >
         <ul
           class="plain"
-        >
-          <li>
-            <p
-              class="_tos_0b54d3"
-            >
-              <button
-                class="btn btn-link"
-              >
-                 By using Darkwire, you are agreeing to our Acceptable Use Policy and Terms of Service
-              </button>
-            </p>
-          </li>
-        </ul>
+        />
       </div>
       <div
         class="chat-container"

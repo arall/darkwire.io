@@ -268,7 +268,7 @@ const Home = ({
           translations={translations}
         />
       </div>
-      <ActivityList openModal={openModal} activities={activities} />
+      <ActivityList activities={activities} />
       <Modal
         closeModal={closeModal}
         modalComponent={modalComponent}

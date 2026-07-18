@@ -49,24 +49,6 @@ describe('ActivityList component', () => {
     expect(asFragment()).toMatchSnapshot();
   });
 
-  it('should show About modal', async () => {
-    const mockOpenModal = vi.fn();
-
-    const { getByText } = render(
-      <Provider store={store}>
-        <ActivityList openModal={mockOpenModal} activities={[]} />
-      </Provider>,
-    );
-
-    await fireEvent.click(
-      getByText('By using Darkwire, you are agreeing to our Acceptable Use Policy and Terms of Service'),
-    );
-    await act(() => vi.runAllTimers());
-
-    expect(mockOpenModal.mock.calls[0][0]).toBe('About');
-    await act(() => vi.runAllTimers());
-  });
-
   it('should focus chat', async () => {
     const { getByTestId } = render(
       <Provider store={store}>

@@ -4,12 +4,10 @@ import { defer } from 'lodash';
 import { useSafeState, useEventListener } from '@react-hookz/web/esnext';
 
 import ChatInput from '@/components/Chat';
-import T from '@/components/T';
 
 import Activity from './Activity';
-import styles from './styles.module.scss';
 
-const ActivityList = ({ activities, openModal }) => {
+const ActivityList = ({ activities }) => {
   const [focusChat, setFocusChat] = React.useState(false);
   const [scrolledToBottom, setScrolledToBottom] = useSafeState(true);
   const messageStream = React.useRef(null);
@@ -58,14 +56,6 @@ const ActivityList = ({ activities, openModal }) => {
     <div className="main-chat">
       <div onClick={handleChatClick} className="message-stream h-100" ref={messageStream} data-testid="main-div">
         <ul className="plain" ref={activitiesList}>
-          <li>
-            <p className={styles.tos}>
-              <button className="btn btn-link" onClick={() => openModal('About')}>
-                {' '}
-                <T path="agreement" />
-              </button>
-            </p>
-          </li>
           {activities.map((activity, index) => (
             <li key={index} className={`activity-item ${activity.type}`}>
               <Activity activity={activity} scrollToBottom={scrollToBottomIfShould} />
@@ -82,7 +72,6 @@ const ActivityList = ({ activities, openModal }) => {
 
 ActivityList.propTypes = {
   activities: PropTypes.array.isRequired,
-  openModal: PropTypes.func.isRequired,
 };
 
 export default ActivityList;
