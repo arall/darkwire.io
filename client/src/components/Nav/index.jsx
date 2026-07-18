@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { nanoid } from 'nanoid';
-import { Info, Settings, PlusCircle, User, Users, Lock, Unlock, Star } from 'react-feather';
+import { Settings, PlusCircle, User, Users, Lock, Unlock, Star } from 'react-feather';
 import $ from 'jquery';
 import { Tooltip } from 'react-tooltip';
 import { useClickOutside, useSafeState } from '@react-hookz/web/esnext';
@@ -28,11 +28,6 @@ const Nav = ({ members, roomId, userId, roomLocked, toggleLockRoom, openModal, i
   const handleSettingsClick = () => {
     $('.navbar-collapse').collapse('hide');
     openModal('Settings');
-  };
-
-  const handleAboutClick = () => {
-    $('.navbar-collapse').collapse('hide');
-    openModal('About');
   };
 
   const handleToggleLock = () => {
@@ -150,11 +145,6 @@ const Nav = ({ members, roomId, userId, roomLocked, toggleLockRoom, openModal, i
           <li className="nav-item">
             <button onClick={handleSettingsClick} className="btn btn-plain nav-link">
               <Settings /> <span>{translations.settingsButton}</span>
-            </button>
-          </li>
-          <li className="nav-item">
-            <button onClick={handleAboutClick} className="btn btn-plain nav-link">
-              <Info /> <span>{translations.aboutButton}</span>
             </button>
           </li>
         </ul>

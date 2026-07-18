@@ -262,31 +262,7 @@ test('Can open settings', async () => {
   expect(openModal).toHaveBeenLastCalledWith('Settings');
 });
 
-test('Can open About', async () => {
-  const openModal = vi.fn();
-
-  // Test with one user owner and me
-  const { getByText } = render(
-    <Nav
-      members={[]}
-      roomId={'testRoom'}
-      userId={'id1'}
-      roomLocked={true}
-      toggleLockRoom={() => {}}
-      openModal={openModal}
-      iAmOwner={true}
-      translations={mockTranslations}
-    />,
-  );
-
-  fireEvent.click(getByText(mockTranslations.aboutButton));
-
-  expect(mock$).toHaveBeenLastCalledWith('.navbar-collapse');
-  expect(mockCollapse).toHaveBeenLastCalledWith('hide');
-  expect(openModal).toHaveBeenLastCalledWith('About');
-});
-
-test('Can open About', async () => {
+test('Can open new room', async () => {
   window.open = vi.fn();
 
   // Test with one user owner and me

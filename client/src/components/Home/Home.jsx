@@ -208,9 +208,6 @@ const Home = ({
         type: 'ADD_USER',
         payload: socketPayloadRef.current,
       });
-      if (payload.users.length === 1) {
-        openModal('Welcome');
-      }
     });
 
     socket.on('USER_EXIT', payload => {
